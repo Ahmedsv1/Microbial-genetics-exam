@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title> Microbial genetics exam </title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --success: #16a34a;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+            background: var(--card);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.35rem;
+            margin-top: 0;
+            color: var(--primary);
+        }
+
+        p.desc {
+            font-size: 0.95rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            margin: 8px 0;
+            font-size: 1.05rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.1s, opacity 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary { background-color: var(--primary); color: white; }
+        .btn-success { background-color: var(--success); color: white; }
+        .btn-secondary { background-color: #e2e8f0; color: var(--text); }
+
+        .hidden { display: none !important; }
+
+        .progress-bar {
+            background: #e2e8f0;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .question-header {
+            background: #eff6ff;
+            border-right: 4px solid var(--primary);
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            text-align: right;
+            line-height: 1.5;
+        }
+
+        .image-box {
+            width: 100%;
+            height: 280px;
+            background: #0f172a;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .image-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .answer-box {
+            background: #f0fdf4;
+            border: 2px solid var(--success);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: left;
+            direction: ltr;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .answer-box h3 {
+            margin: 0;
+            color: var(--success);
+            font-size: 1.08rem;
+        }
+
+        .taxonomy {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #334155;
+            white-space: pre-line;
+            margin-top: 8px;
+        }
+
+        .taxonomy:empty {
+            display: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- شاشة البداية -->
+    <div id="start-screen">
+        <h1>🔬 Microbial genetics exam</h1>
+        <p class="desc">اختر عدد العينات للتدريب، وسيتم خلطها عشوائياً في كل مرة لمحاكاة الامتحان الفعلي:</p>
+        <button class="btn btn-primary" onclick="startQuiz(10)">اختبار سريع (10 عينات عشوائية)</button>
+        <button class="btn btn-success" onclick="startQuiz(36)">اختبار شامل (جميع العينات بترتيب عشوائي)</button>
+    </div>
+
+    <!-- شاشة الامتحان -->
+    <div id="quiz-screen" class="hidden">
+        <div class="progress-bar" id="progress-text">عينة 1 من 10</div>
+
+        <div class="question-header">
+            اكتب الوضع التصنيفي (Systematic Position) وتعرف على العينة (Identify):
+        </div>
+
+        <div class="image-box">
+            <img id="specimen-img" src="" alt="صورة العينة" onerror="this.style.display='none'; document.getElementById('img-err').style.display='block';">
+            <span id="img-err" style="display:none; padding:12px;">تعذر تحميل الصورة — تأكد من وجود الملف داخل مجلد images بنفس الاسم والامتداد.</span>
+        </div>
+
+        <button id="show-answer-btn" class="btn btn-success" onclick="revealAnswer()">👁️ إظهار الإجابة والوضع التصنيفي</button>
+
+        <div id="answer-box" class="answer-box hidden">
+            <h3 id="specimen-name"></h3>
+            <div class="taxonomy" id="specimen-taxonomy"></div>
+        </div>
+
+        <button id="next-btn" class="btn btn-primary hidden" onclick="nextQuestion()">العينة التالية ⬅️</button>
+        <button class="btn btn-secondary" onclick="resetQuiz()">العودة للقائمة الرئيسية</button>
+    </div>
+
+    <!-- شاشة النهاية -->
+    <div id="end-screen" class="hidden">
+        <h1>🎉 انتهى الاختبار!</h1>
+        <p class="desc">تمت مراجعة جميع العينات المختارة بنجاح.</p>
+        <button class="btn btn-primary" onclick="resetQuiz()">إعادة الاختبار بترتيب جديد 🔄</button>
+    </div>
+</div>
+
+<script>
+    const TAX = {
+        entamoeba: "Kingdom: Protista\nPhylum: Sarcomastigophora\nSub.ph: Sarcodina\nClass: Lobosea\nS.cl: Rhizopoda\nOrder: Amoebida\nFamily: Entamoebidae\ne.g.: Entamoeba histolytica",
+        trypanosoma: "Kingdom: Protista\nPhylum: Sarcomastigophora\nSub.ph: Mastigophora\nClass: Zoomastigophora\nOrder: Kinetoplastida\nFamily: Trypanosomatidae\ne.g.: Trypanosoma sp.",
+        plasmodium: "Kingdom: Protista\nPhylum: Apicomplexa\nClass: Sporozoa\nOrder: Eucoccidia\nFamily: Plasmodidae\ne.g.: Plasmodium vivax",
+        heterophyes: "Kingdom: Animalia\nPhylum: Platyhelminthes\nClass: Trematoda\nSub.cl.: Digenea\nOrder: Opisthorchiida\nFamily: Heterophidae\ne.g.: Heterophyes heterophyes",
+        fasciola: "Kingdom: Animalia\nPhylum: Platyhelminthes\nClass: Trematoda\nSub.cl.: Digenea\nOrder: Echinostomida\nFamily: Fasciolidae\ne.g.: Fasciola gigantica",
+        schistosoma: "Kingdom: Animalia\nPhylum: Platyhelminthes\nClass: Trematoda\nSub.cl.: Digenea\nOrder: Diplostomida\nFamily: Schistosomatidae\ne.g.: Schistosoma haematobium",
+        taenia: "Kingdom: Animalia\nPhylum: Platyhelminthes\nClass: Cestoda\nSub.cl.: Eucestoda\nOrder: Cyclophyllidea\nFamily: Taeniidae\ne.g.1: Taenia saginata\ne.g.2: Taenia solium",
+        diphyllobothrium: "Kingdom: Animalia\nPhylum: Platyhelminthes\nClass: Cestoda\nSub.cl.: Eucestoda\nOrder: Pseudophyllidea\nFamily: Diphyllobothriidae\ne.g.: Diphyllobothrium latum",
+        hymenolepis: "Kingdom: Animalia\nPhylum: Platyhelminthes\nClass: Cestoda\nSub.cl.: Eucestoda\nOrder: Cyclophyllidea\nFamily: Hymenolepididae\ne.g.: Hymenolepis nana",
+        ascaris: "Kingdom: Animalia\nPhylum: Nematoda\nClass: Phasmidea\nOrder: Ascaridida\nFamily: Ascarididae\ne.g.: Ascaris lumbricoides",
+        enterobius: "Kingdom: Animalia\nPhylum: Nematoda\nClass: Phasmidea\nOrder: Oxyurida\nFamily: Oxyuridae\ne.g.: Enterobius vermicularis"
+    };
+
+    const specimens = [
+        { image: "images/Picture1.jpg", name: "Picture1 — Cyst of Entamoeba histolytica", taxonomy: TAX.entamoeba },
+        { image: "images/Picture2.jpg", name: "Picture2 — Trypanosoma sp.", taxonomy: TAX.trypanosoma },
+        { image: "images/Picture4.jpg", name: "Picture4 — Plasmodium vivax", taxonomy: TAX.plasmodium },
+        { image: "images/Picture5.jpg", name: "Picture5 — Heterophyes heterophyes (adult worm)", taxonomy: TAX.heterophyes },
+        { image: "images/Picture6.jpg", name: "Picture6 — Heterophyes heterophyes (adult worm)", taxonomy: TAX.heterophyes },
+        { image: "images/Picture7.jpg", name: "Picture7 — Pirenella conica (Shell)", taxonomy: "" },
+        { image: "images/Picture8.jpg", name: "Picture8 — Fasciola gigantica (adult worm)", taxonomy: TAX.fasciola },
+        { image: "images/Picture9.jpg", name: "Picture9 — Leptocercous Cercaria of Fasciola", taxonomy: TAX.fasciola },
+        { image: "images/Picture10.jpg", name: "Picture10 — Lymnaea cailliaudi (Shell)", taxonomy: "" },
+        { image: "images/Picture11.jpg", name: "Picture11 — Egg of Fasciola", taxonomy: TAX.fasciola },
+        { image: "images/Picture12.jpg", name: "Picture12 — Metacercaria of Fasciola", taxonomy: TAX.fasciola },
+        { image: "images/Picture16.jpg", name: "Picture16 — Egg of Schistosoma haematobium", taxonomy: TAX.schistosoma },
+        { image: "images/Picture17.jpg", name: "Picture17 — Furcocercous cercaria of Schistosoma haematobium", taxonomy: TAX.schistosoma },
+        { image: "images/Picture18.jpg", name: "Picture18 — Male of Schistosoma haematobium", taxonomy: TAX.schistosoma },
+        { image: "images/Picture19.jpg", name: "Picture19 — Female of Schistosoma haematobium", taxonomy: TAX.schistosoma },
+        { image: "images/Picture21.jpg", name: "Picture21 — Bulinus truncatus (Shell)", taxonomy: "" },
+        { image: "images/Picture22.jpg", name: "Picture22 — Scolex of Taenia saginata", taxonomy: TAX.taenia },
+        { image: "images/Picture23.jpg", name: "Picture23 — Taenia sp. (verify specimen label)", taxonomy: TAX.taenia },
+        { image: "images/Picture24.jpg", name: "Picture24 — Scolex of Taenia solium", taxonomy: TAX.taenia },
+        { image: "images/Picture25.jpg", name: "Picture25 — Taenia sp. (mature proglottis)", taxonomy: TAX.taenia },
+        { image: "images/Picture26.jpg", name: "Picture26 — Taenia sp. (gravid proglottis)", taxonomy: TAX.taenia },
+        { image: "images/Picture27.jpg", name: "Picture27 — Taenia sp. (eggs)", taxonomy: TAX.taenia },
+        { image: "images/Picture28.jpg", name: "Picture28 — Egg of Diphyllobothrium latum", taxonomy: TAX.diphyllobothrium },
+        { image: "images/Picture29.jpg", name: "Picture29 — Diphyllobothrium latum (adult worm)", taxonomy: TAX.diphyllobothrium },
+        { image: "images/Picture30.jpg", name: "Picture30 — Mature proglottis of Diphyllobothrium latum", taxonomy: TAX.diphyllobothrium },
+        { image: "images/Picture31.jpg", name: "Picture31 — Hymenolepis nana (adult worm)", taxonomy: TAX.hymenolepis },
+        { image: "images/Picture32.jpg", name: "Picture32 — Mature proglottis of Hymenolepis nana", taxonomy: TAX.hymenolepis },
+        { image: "images/Picture33.jpg", name: "Picture33 — Egg of Hymenolepis nana", taxonomy: TAX.hymenolepis },
+        { image: "images/Picture34.jpg", name: "Picture34 — Egg of Ascaris lumbricoides", taxonomy: TAX.ascaris },
+        { image: "images/Picture35.jpg", name: "Picture35 — Enterobius vermicularis (adult worm)", taxonomy: TAX.enterobius },
+        { image: "images/Picture36.jpg", name: "Picture36 — Egg of Enterobius vermicularis", taxonomy: TAX.enterobius },
+        { image: "images/Picture37.jpg", name: "Picture37 — Egg of Enterobius vermicularis", taxonomy: TAX.enterobius },
+        { image: "images/Picture38.jpg", name: "Picture38 — Ascaris lumbricoides (Male & Female)", taxonomy: TAX.ascaris }
+    ];
+
+    let currentList = [];
+    let currentIndex = 0;
+
+    function shuffleArray(array) {
+        const arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function startQuiz(count) {
+        const shuffled = shuffleArray(specimens);
+        currentList = shuffled.slice(0, Math.min(count, shuffled.length));
+        currentIndex = 0;
+
+        document.getElementById("start-screen").classList.add("hidden");
+        document.getElementById("end-screen").classList.add("hidden");
+        document.getElementById("quiz-screen").classList.remove("hidden");
+
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        const item = currentList[currentIndex];
+        const imgEl = document.getElementById("specimen-img");
+        const errEl = document.getElementById("img-err");
+
+        errEl.style.display = "none";
+        imgEl.style.display = "block";
+        imgEl.src = item.image;
+
+        document.getElementById("progress-text").innerText = `عينة ${currentIndex + 1} من ${currentList.length}`;
+        document.getElementById("specimen-name").innerText = item.name;
+        document.getElementById("specimen-taxonomy").innerText = item.taxonomy || "";
+
+        document.getElementById("answer-box").classList.add("hidden");
+        document.getElementById("next-btn").classList.add("hidden");
+        document.getElementById("show-answer-btn").classList.remove("hidden");
+    }
+
+    function revealAnswer() {
+        document.getElementById("answer-box").classList.remove("hidden");
+        document.getElementById("show-answer-btn").classList.add("hidden");
+        document.getElementById("next-btn").classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+        currentIndex++;
+        if (currentIndex < currentList.length) {
+            loadQuestion();
+        } else {
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("end-screen").classList.remove("hidden");
+        }
+    }
+
+    function resetQuiz() {
+        document.getElementById("end-screen").classList.add("hidden");
+        document.getElementById("quiz-screen").classList.add("hidden");
+        document.getElementById("start-screen").classList.remove("hidden");
+    }
+</script>
+
+</body>
+</html>
+
+

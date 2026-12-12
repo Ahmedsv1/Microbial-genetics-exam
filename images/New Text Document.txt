@@ -1,0 +1,122 @@
+name
+Picture1: cyct of Entamoeba histolytica
+Picture2: Trypanosoma sp.
+Picture4: Plasmodium vivax
+Picture5: Heterophyes heterophyes (adult worm)
+Picture6: Heterophyes heterophyes (adult worm)
+Picture7: Pirenella conica (Shell)
+Picture8: Fasciola gigantica (adult worm)
+Picture9: Leptocercous Cercaria of Fasciola
+Picture10: lymnaea cailliaudi (Shell )
+Picture11: egg of Fasciola
+Picture12: metaCercaria of Fasciola
+Picture16: egg of Schistosoma haematobium
+Picture17: Furcocercous cercaria of Schistosoma haematobium
+Picture18: Male of Schistosoma haematobium
+Picture19: Female of Schistosoma haematobium 
+Picture21: Bulinus truncatus (Shell)
+Picture22: Scolex of Taenia saginata
+Picture24: Scolex of Taenia solium
+Picture25: Taenia sp. (mature proglottis)
+Picture26: Taenia sp. (gravid proglottis)
+Picture27: Taenia sp. (eggs) 
+Picture28: egg of Diphyllobothrium latum
+Picture29: Diphyllobothrium latum (adult warm)
+Picture30: mature proglottis of Diphyllobothrium latum
+Picture31: Hymenolepis nana (adult warm)
+Picture32: mature proglottis of Hymenolepis nana
+Picture33: egg of Hymenolepis nana
+Picture34: egg of Ascaris lumbricoides
+Picture35: Enterobius vermicularis (adult warm)
+Picture36: egg of Enterobius vermicularis
+Picture37: egg of Enterobius vermicularis
+Picture38: Ascaris lumbricoides (Male & Female)
+
+systimatic position
+1. Picture1
+Kingdom: Protista
+Phylum:	Sarcomastigophora
+Sub.ph: Sarcodina
+Class: Lobosea
+S.cl: Rhizopoda
+Order: Amoebida
+Family: Entamoebidae
+e.g. : Entamoeba histolytica
+2. Picture2
+Kingdom: Protista
+Phylum:	Sarcomastigophora
+Sub.ph: Mastigophora
+Class: Zoomastigophora
+Order: Kinetoplastida
+Family: Trypanosomatidae
+e.g. : Trypanosoma sp.
+3. Picture4
+Kingdom: Protista
+Phylum:	Apicomplexa
+Class: Sporozoa
+Order: Eucoccidia
+Family: Plasmodidae
+e.g. : Plasmodium vivax
+4. Picture5 Picture6
+Kingdom: Animalia
+Phylum:	Platyhelminthes
+Class: Trematoda
+Sub.cl.: Digenea
+Order: Opisthorchiida
+Family: Heterophidae
+e.g. : Heterophyes heterophyes
+5. Picture8 Picture9 Picture11 Picture12
+Kingdom: Animalia
+Phylum:	Platyhelminthes
+Class: Trematoda
+Sub.cl.: Digenea
+Order: Echinostomida
+Family: Fasciolidae
+e.g. : Fasciola gigantica
+6. Picture16 Picture17 Picture18 Picture19
+Kingdom: Animalia
+Phylum:	Platyhelminthes
+Class: Trematoda
+Sub.cl.: Digenea
+Order: Diplostomida
+Family: Schistosomatidae
+e.g. : Schistosoma haematobium
+7. Picture22 Picture23 Picture24 Picture25 Picture26 Picture27
+Kingdom: Animalia
+Phylum:	Platyhelminthes
+Class: Cestoda
+Sub.cl.: Eucestoda
+Order: Cyclophyllidea
+Family: Taeniidae
+e.g.1 : Taenia saginata
+e.g.2 : Taenia solium
+8. Picture28 Picture29 Picture30
+Kingdom: Animalia
+Phylum:	Platyhelminthes
+Class: Cestoda
+Sub.cl.: Eucestoda
+Order: Pseudophyllidea
+Family: Diphyllobothriidae
+e.g. : Diphyllobothrium latum
+9. Picture31 Picture32 Picture33
+Kingdom: Animalia
+Phylum:	Platyhelminthes
+Class: Cestoda
+Sub.cl.: Eucestoda
+Order: Cyclophyllidea
+Family: Hymenolepididae
+e.g. : Hymenolepis nana 
+10. Picture34 Picture38
+Kingdom: Animalia
+Phylum:	Nematoda
+Class: Phasmidea
+Order: Ascaridida
+Family: Ascarididae
+e.g. : Ascaris lumbricoides
+11. Picture35 Picture36 Picture37
+Kingdom: Animalia
+Phylum:	Nematoda
+Class: Phasmidea
+Order: Oxyurida
+Family: Oxyuridae
+e.g. : Enterobius vermicularis
